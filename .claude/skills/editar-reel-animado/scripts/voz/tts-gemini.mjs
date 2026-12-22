@@ -68,12 +68,12 @@ export function armarPedido({ texto, direccion = "", voz = VOZ }) {
 
 /**
  * ¿La voz dura demasiado para el texto? El modelo a veces sigue hablando después del último
- * palabra del guion (improvisa más frases). Un habla lenta es ~2 palabras por segundo: más del
- * doble de eso, más 2 s de margen, es una voz con cosas de más.
+ * palabra del guion (improvisa frases o repite el texto entero). Un habla normal va a 2,5 a 3 palabras
+ * por segundo: pasarse de 1,4 veces lo esperado, más 1,5 s de margen, es una voz con cosas de más.
  */
 export const parecePasada = (segundos, texto) => {
   const palabras = String(texto ?? "").trim().split(/\s+/).filter(Boolean).length;
-  return segundos > (palabras / 2) * 1.8 + 2;
+  return segundos > (palabras / 2.5) * 1.4 + 1.5;
 };
 
 /** Error de "no vino audio": se reintenta. */
@@ -204,8 +204,8 @@ async function main() {
     const modelo = opciones.modelo || modeloDeVoz();
     let r = await generarVoz({ texto, direccion, voz, modelo });
     let seg = duracionDe(r.pcm, r.frecuencia);
-    // Una voz que dura mucho más que su texto dijo cosas de más: se pide de nuevo (hasta 2 veces más).
-    for (let intento = 1; intento <= 2 && parecePasada(seg, texto); intento++) {
+    // Una voz que dura mucho más que su texto dijo cosas de más: se pide de nuevo (hasta 3 veces más).
+    for (let intento = 1; intento <= 3 && parecePasada(seg, texto); intento++) {
       console.log(`La voz dura ${seg.toFixed(1)} s para este texto: parece que dijo cosas de más. Reintento ${intento}…`);
       r = await generarVoz({ texto, direccion, voz, modelo });
       seg = duracionDe(r.pcm, r.frecuencia);
