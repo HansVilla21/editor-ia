@@ -66,7 +66,10 @@ export const Subtitulos: React.FC<{ fin: number; y?: number }> = ({ fin, y = 133
   const grupos = React.useMemo(() => agrupar(PALABRAS, fin), [fin]);
   const g = grupos.find((x) => cuadro >= x.desde && cuadro < x.hasta);
   if (!g) return null;
-  const tinta = tintaDe(escenaEn(cuadro).mundo, m);
+  const mundo = escenaEn(cuadro).mundo;
+  const tinta = tintaDe(mundo, m);
+  // Sobre el fondo de acento, el color de resalte se pierde: ahí la clave va en el color del texto.
+  const resalte = mundo === "acento" ? tinta.texto : m.highlight;
   const sombra = tinta.texto === "#FFFFFF" || tinta.texto === m.ink ? "0 2px 14px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)" : "0 2px 12px rgba(255,255,255,.7)";
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: y, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>
@@ -83,7 +86,7 @@ export const Subtitulos: React.FC<{ fin: number; y?: number }> = ({ fin, y = 133
         }}
       >
         {g.palabras.map((p, i) => (
-          <span key={`${p.inicio}-${i}`} style={{ color: CLAVES_N.has(normal(p.texto)) ? m.highlight : undefined }}>
+          <span key={`${p.inicio}-${i}`} style={{ color: CLAVES_N.has(normal(p.texto)) ? resalte : undefined }}>
             {p.texto.replace(/[.,;:…]+$/, "")}
             {i < g.palabras.length - 1 ? " " : ""}
           </span>

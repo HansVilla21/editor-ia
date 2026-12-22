@@ -40,7 +40,7 @@ export const Titular: React.FC<{ escena: EscenaTitular }> = ({ escena }) => {
               lineHeight: 1,
               letterSpacing: "-0.035em",
               textAlign: "center",
-              color: l.clave ? m.highlight : tinta.texto,
+              color: l.clave && escena.mundo !== "acento" ? m.highlight : tinta.texto,
               opacity: ll.opacidad,
               filter: ll.blur > 0.4 ? `blur(${ll.blur.toFixed(1)}px)` : undefined,
               transform: `translateY(${dy.toFixed(2)}px) scale(${(0.9 + 0.1 * a + golpe).toFixed(4)})`,

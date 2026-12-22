@@ -26,6 +26,9 @@ export const Cifra: React.FC<{ escena: EscenaCifra }> = ({ escena }) => {
   const valor = Math.round(escena.valor * avance);
   const entra = asienta(cuadro, f(escena.desde), FPS);
   const ll = llegada(cuadro, f(escena.desde), FPS);
+  // El número final entra siempre dentro del aro (ancho útil 530 px, carácter ~0,56 de su alto).
+  const largo = `${escena.prefijo ?? ""}${escena.valor}${escena.sufijo ?? ""}`.length;
+  const tam = Math.min(250, Math.floor(530 / (largo * 0.56)));
   return (
     <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", paddingBottom: 230 }}>
       <div style={{ position: "relative", width: 760, height: 760, transform: `scale(${(0.82 + 0.18 * entra).toFixed(4)}) translateY(${(deriva(s, 5, 0.15) * 6).toFixed(2)}px)`, opacity: ll.opacidad }}>
@@ -34,7 +37,7 @@ export const Cifra: React.FC<{ escena: EscenaCifra }> = ({ escena }) => {
           <circle cx={380} cy={380} r={R} fill="none" stroke={tinta.texto} strokeWidth={26} strokeLinecap="round" strokeDasharray={LARGO} strokeDashoffset={LARGO * (1 - avance)} />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
-          <div style={{ fontFamily: tipografia.familia, fontWeight: tipografia.pesoTitular, fontSize: 250, letterSpacing: "-0.04em", lineHeight: 1, color: tinta.texto, fontVariantNumeric: "tabular-nums" }}>
+          <div style={{ fontFamily: tipografia.familia, fontWeight: tipografia.pesoTitular, fontSize: tam, whiteSpace: "nowrap", letterSpacing: "-0.04em", lineHeight: 1, color: tinta.texto, fontVariantNumeric: "tabular-nums" }}>
             {escena.prefijo ?? ""}
             {valor}
             {escena.sufijo ?? ""}
