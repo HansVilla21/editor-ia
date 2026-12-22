@@ -24,6 +24,8 @@ export const Titular: React.FC<{ escena: EscenaTitular }> = ({ escena }) => {
         const f0 = f(l.en);
         const a = asienta(cuadro, f0, FPS);
         const ll = llegada(cuadro, f0, FPS);
+        // La línea nunca se sale del cuadro: el tamaño baja si el texto es largo (ancho útil 940 px, letra ~0,55 de su alto).
+        const tam = Math.min(l.clave ? 240 : 170, Math.floor(940 / (l.texto.length * 0.55)));
         const dy = (1 - a) * 150 + deriva(s, i + 1, 0.2) * 5;
         // Un golpe de escala en la palabra clave cuando la voz termina de decirla: el segundo evento de la escena.
         const golpe = l.golpe === undefined ? 0 : asienta(cuadro, f(l.golpe), FPS, 0.2) * 0.07;
@@ -33,7 +35,8 @@ export const Titular: React.FC<{ escena: EscenaTitular }> = ({ escena }) => {
             style={{
               fontFamily: tipografia.familia,
               fontWeight: tipografia.pesoTitular,
-              fontSize: l.clave ? 240 : 170,
+              fontSize: tam,
+              whiteSpace: "nowrap",
               lineHeight: 1,
               letterSpacing: "-0.035em",
               textAlign: "center",
