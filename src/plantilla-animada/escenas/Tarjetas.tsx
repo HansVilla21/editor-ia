@@ -26,7 +26,7 @@ export const Tarjetas: React.FC<{ escena: EscenaTarjetas }> = ({ escena }) => {
           style={{
             fontFamily: tipografia.familia,
             fontWeight: tipografia.pesoTitular,
-            fontSize: 74,
+            fontSize: 96,
             letterSpacing: "-0.03em",
             color: tinta.texto,
             marginBottom: 20,
@@ -49,11 +49,11 @@ export const Tarjetas: React.FC<{ escena: EscenaTarjetas }> = ({ escena }) => {
           <div
             key={t.titulo}
             style={{
-              width: 900,
+              width: 980,
               display: "flex",
               alignItems: "center",
               gap: 34,
-              padding: "38px 44px",
+              padding: "48px 52px",
               borderRadius: 40,
               background: claro ? "#FFFFFF" : m.surface2,
               boxShadow: claro ? `0 40px 90px ${rgba(m.accentDeep, 0.22)}` : `0 40px 90px rgba(0,0,0,0.45), inset 0 0 0 2px ${rgba(m.accent, 0.35 + 0.15 * deriva(s * 2, i, 1))}`,
@@ -67,8 +67,8 @@ export const Tarjetas: React.FC<{ escena: EscenaTarjetas }> = ({ escena }) => {
               <path d="M34 62 L53 81 L88 42" fill="none" stroke="#FFFFFF" strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={100} strokeDashoffset={100 * (1 - marca)} />
             </svg>
             <div>
-              <div style={{ fontFamily: tipografia.familia, fontWeight: tipografia.pesoTitular, fontSize: 62, color: claro ? m.ground : m.ink, letterSpacing: "-0.02em" }}>{t.titulo}</div>
-              <div style={{ fontFamily: tipografia.familia, fontWeight: 500, fontSize: 44, color: claro ? rgba(m.ground, 0.62) : m.inkSoft, marginTop: 6 }}>{t.detalle}</div>
+              <div style={{ fontFamily: tipografia.familia, fontWeight: tipografia.pesoTitular, fontSize: 72, color: claro ? m.ground : m.ink, letterSpacing: "-0.02em" }}>{t.titulo}</div>
+              <div style={{ fontFamily: tipografia.familia, fontWeight: 500, fontSize: 48, color: claro ? rgba(m.ground, 0.62) : m.inkSoft, marginTop: 6 }}>{t.detalle}</div>
             </div>
           </div>
         );

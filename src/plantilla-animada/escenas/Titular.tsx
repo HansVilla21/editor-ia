@@ -19,7 +19,7 @@ export const Titular: React.FC<{ escena: EscenaTitular }> = ({ escena }) => {
   const tinta = tintaDe(escena.mundo, m);
   const s = cuadro / FPS;
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 18, paddingBottom: 260 }}>
+    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 6, paddingBottom: 230 }}>
       {escena.lineas.map((l, i) => {
         const f0 = f(l.en);
         const a = asienta(cuadro, f0, FPS);
@@ -33,7 +33,7 @@ export const Titular: React.FC<{ escena: EscenaTitular }> = ({ escena }) => {
             style={{
               fontFamily: tipografia.familia,
               fontWeight: tipografia.pesoTitular,
-              fontSize: l.clave ? 210 : 140,
+              fontSize: l.clave ? 240 : 170,
               lineHeight: 1,
               letterSpacing: "-0.035em",
               textAlign: "center",

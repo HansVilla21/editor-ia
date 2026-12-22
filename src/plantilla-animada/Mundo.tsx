@@ -84,7 +84,7 @@ const FondoDe: React.FC<{ mundo: Mundo }> = ({ mundo }) => {
       />
       <AbsoluteFill
         style={{
-          opacity: mundo === "claro" ? 0.07 : 0.14,
+          opacity: mundo === "claro" ? 0.05 : 0.09,
           mixBlendMode: mundo === "claro" ? "multiply" : "screen",
           backgroundImage:
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -0.2'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>\")",
