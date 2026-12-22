@@ -18,6 +18,7 @@ Gemini TTS entiende una estructura (`# AUDIO PROFILE`, `## THE SCENE`, `### DIRE
 |---|---|---|
 | Un clic al principio y una ráfaga de estática al final | La API devuelve un WAV completo con cabecera y datos C2PA al final; guardarlo crudo mete esos bytes como sonido | `tts-gemini.mjs` ya toma solo el bloque `data` y rechaza si quedan marcas. Mirá igual el principio y el final del archivo antes de entregar |
 | Lee en voz alta una indicación | Estaba suelta fuera de la estructura | Moverla al perfil |
+| La voz dice MÁS que el guion (dura el doble o el triple, con frases inventadas) | El modelo improvisa cuando el perfil describe el contenido ("explica un hábito") o el texto es muy corto | El perfil describe solo la voz (quién, tono, ritmo, acento), nunca de qué se habla. `perfil-voz.mjs` agrega solo una nota de "decí solo el texto", y `tts-gemini.mjs` reintenta si la duración no cuadra con las palabras. Igual, escuchá |
 | Palabras que Whisper "no oyó" | Una palabra rara o en inglés | La herramienta las lista y reparte su tiempo; revisalas y, si está mal, corregí a mano en `palabras.json` |
 | Pausas largas entre frases | Es normal en TTS | `apretar-voz.mjs` las lleva a unos 0,28 s |
 | La voz de una frase suena distinta a la del resto | Cada pedido es una generación nueva | Generar el guion entero de una vez; si hay que rehacer una frase, regenerar todo, no pegar |

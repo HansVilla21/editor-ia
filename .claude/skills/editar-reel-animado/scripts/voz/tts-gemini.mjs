@@ -66,6 +66,16 @@ export function armarPedido({ texto, direccion = "", voz = VOZ }) {
   };
 }
 
+/**
+ * ¿La voz dura demasiado para el texto? El modelo a veces sigue hablando después del último
+ * palabra del guion (improvisa más frases). Un habla lenta es ~2 palabras por segundo: más del
+ * doble de eso, más 2 s de margen, es una voz con cosas de más.
+ */
+export const parecePasada = (segundos, texto) => {
+  const palabras = String(texto ?? "").trim().split(/\s+/).filter(Boolean).length;
+  return segundos > (palabras / 2) * 1.8 + 2;
+};
+
 /** Error de "no vino audio": se reintenta. */
 export class SinAudio extends Error {}
 
@@ -191,9 +201,17 @@ async function main() {
   const voz = opciones.voz;
   console.log(`Pidiendo la voz (${voz}${direccion ? ", con perfil" : ""}) a Gemini…`);
   try {
-    const r = await generarVoz({ texto, direccion, voz, modelo: opciones.modelo || modeloDeVoz() });
+    const modelo = opciones.modelo || modeloDeVoz();
+    let r = await generarVoz({ texto, direccion, voz, modelo });
+    let seg = duracionDe(r.pcm, r.frecuencia);
+    // Una voz que dura mucho más que su texto dijo cosas de más: se pide de nuevo (hasta 2 veces más).
+    for (let intento = 1; intento <= 2 && parecePasada(seg, texto); intento++) {
+      console.log(`La voz dura ${seg.toFixed(1)} s para este texto: parece que dijo cosas de más. Reintento ${intento}…`);
+      r = await generarVoz({ texto, direccion, voz, modelo });
+      seg = duracionDe(r.pcm, r.frecuencia);
+    }
+    if (parecePasada(seg, texto)) console.log("AVISO  La voz sigue siendo demasiado larga para el texto: escuchala y revisá el perfil (que describa solo la voz, no el contenido).");
     escribirWav(opciones.salida, r.pcm, r.frecuencia);
-    const seg = duracionDe(r.pcm, r.frecuencia);
     console.log(`ok ${corta(opciones.salida)}: ${seg.toFixed(2)} s @ ${r.frecuencia} Hz, ${resumenDeUso(r.uso)}`);
     console.log("Siguiente: apretar-voz.mjs, y después tiempos-de-voz.mjs.");
   } catch (e) {

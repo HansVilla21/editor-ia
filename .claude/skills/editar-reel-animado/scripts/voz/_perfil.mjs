@@ -37,6 +37,9 @@ export const EJEMPLOS_ACENTO = [
   },
 ];
 
+/** Se agrega siempre: la voz dice el texto tal cual, sin sumar ni continuar nada. */
+export const SOLO_EL_TEXTO = "Say only the text in the transcript, exactly as written, and stop at its last word. Do not add, explain or continue anything.";
+
 const limpiar = (valor) =>
   String(valor ?? "")
     .replace(/\s+/g, " ")

@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  armarPedido,
+  parecePasada, armarPedido,
   interpretarRespuesta,
   generarVoz,
   respuestaSimulada,
@@ -180,4 +180,11 @@ test("sin --voz la línea de comandos no elige una por la persona", async () => 
   );
   assert.equal(r.codigo, 1);
   assert.match(r.todo, /Falta --voz/);
+});
+
+test("parecePasada detecta una voz con frases de más y deja pasar una normal", () => {
+  const texto = "Revisar el correo cada diez minutos te roba una hora al día."; // 12 palabras
+  assert.equal(parecePasada(5, texto), false);
+  assert.equal(parecePasada(8, texto), false);
+  assert.equal(parecePasada(24, texto), true);
 });
