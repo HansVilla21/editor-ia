@@ -24,7 +24,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { aPascal, nuevoVideo, validarSlug } from "../scripts/nuevo-video.mjs";
+import { aPascal, BASE_ANIMADA, nuevoVideo, validarSlug } from "../scripts/nuevo-video.mjs";
 
 const REPO = fileURLToPath(new URL("..", import.meta.url));
 const SCRIPT = join(REPO, "scripts", "nuevo-video.mjs");
@@ -195,4 +195,22 @@ test("con la base real del repo, la copia queda sin menciones y con sus ids", ()
   assert.match(entrada, /id="PruebaReal"/);
   assert.match(entrada, /id="PruebaRealPortada"/);
   assert.match(readFileSync(join(raiz, "src", "prueba-real", "datos.ts"), "utf8"), /export const DIR = "prueba-real";/);
+});
+
+test("la base animada real se copia con su entrada y sin quedar apuntando a la plantilla", () => {
+  const raiz = mkdtempSync(join(tmpdir(), "nuevo-animado-"));
+  cpSync(join(REPO, "src", "plantilla-animada"), join(raiz, "src", "plantilla-animada"), { recursive: true });
+  mkdirSync(join(raiz, "src", "entries"), { recursive: true });
+  cpSync(join(REPO, "src", "entries", "plantilla-animada.tsx"), join(raiz, "src", "entries", "plantilla-animada.tsx"));
+  const r = nuevoVideo({ raiz, slug: "mi-prueba", fecha: "2026-12-22", base: BASE_ANIMADA });
+  assert.equal(r.animado, true);
+  const entrada = readFileSync(join(raiz, "src", "entries", "mi-prueba.tsx"), "utf8");
+  assert.match(entrada, /MiPrueba/);
+  assert.doesNotMatch(entrada, /plantilla-animada|PlantillaAnimada/);
+  const datos = readFileSync(join(raiz, "src", "mi-prueba", "datos.ts"), "utf8");
+  assert.match(datos, /DIR = "mi-prueba"/);
+  for (const f of ["Reel.tsx", "Mundo.tsx", "Subtitulos.tsx", "Audio.tsx", "tiempos.ts", "palabras.json"]) {
+    assert.ok(existsSync(join(raiz, "src", "mi-prueba", f)), f);
+  }
+  assert.ok(existsSync(join(raiz, "src", "mi-prueba", "escenas", "Titular.tsx")));
 });
