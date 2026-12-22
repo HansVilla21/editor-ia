@@ -1,0 +1,20 @@
+[
+  { "texto": "Esto", "inicio": 0.1, "fin": 0.4, "cuadroInicio": 6, "cuadroFin": 24 },
+  { "texto": "es", "inicio": 0.4, "fin": 0.55, "cuadroInicio": 24, "cuadroFin": 33 },
+  { "texto": "un", "inicio": 0.55, "fin": 0.7, "cuadroInicio": 33, "cuadroFin": 42 },
+  { "texto": "ejemplo", "inicio": 0.7, "fin": 1.2, "cuadroInicio": 42, "cuadroFin": 72 },
+  { "texto": "de", "inicio": 1.2, "fin": 1.35, "cuadroInicio": 72, "cuadroFin": 81 },
+  { "texto": "video", "inicio": 1.35, "fin": 1.8, "cuadroInicio": 81, "cuadroFin": 108 },
+  { "texto": "animado.", "inicio": 1.8, "fin": 2.5, "cuadroInicio": 108, "cuadroFin": 150 },
+  { "texto": "Cada", "inicio": 3.0, "fin": 3.3, "cuadroInicio": 180, "cuadroFin": 198 },
+  { "texto": "escena", "inicio": 3.3, "fin": 3.8, "cuadroInicio": 198, "cuadroFin": 228 },
+  { "texto": "aparece", "inicio": 3.8, "fin": 4.3, "cuadroInicio": 228, "cuadroFin": 258 },
+  { "texto": "en", "inicio": 4.3, "fin": 4.45, "cuadroInicio": 258, "cuadroFin": 267 },
+  { "texto": "su", "inicio": 4.45, "fin": 4.6, "cuadroInicio": 267, "cuadroFin": 276 },
+  { "texto": "palabra.", "inicio": 4.6, "fin": 5.3, "cuadroInicio": 276, "cuadroFin": 318 },
+  { "texto": "Cien", "inicio": 6.0, "fin": 6.4, "cuadroInicio": 360, "cuadroFin": 384 },
+  { "texto": "por", "inicio": 6.4, "fin": 6.6, "cuadroInicio": 384, "cuadroFin": 396 },
+  { "texto": "ciento", "inicio": 6.6, "fin": 7.2, "cuadroInicio": 396, "cuadroFin": 432 },
+  { "texto": "en", "inicio": 7.2, "fin": 7.35, "cuadroInicio": 432, "cuadroFin": 441 },
+  { "texto": "código.", "inicio": 7.35, "fin": 8.1, "cuadroInicio": 441, "cuadroFin": 486 }
+]

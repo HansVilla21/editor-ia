@@ -6,13 +6,19 @@ estilo** a partir de los videos que te gustan.
 Le pasás una grabación y te devuelve el reel terminado: cortado, con subtítulos, con
 gráficos, con efectos de sonido y con música.
 
+También hace **videos 100 % animados en código** (2D y 3D) sin que grabes nada: escribe el
+guion, genera una voz de IA con el acento que elijas, la sincroniza palabra por palabra con
+la animación y entrega el video. Ver "Videos animados con voz de IA" más abajo.
+
 ## Qué necesitás
 
 - **Claude Code.** Es la plataforma donde corre. Sin eso no hay editor.
 - **Node 20.12 o más nuevo** (la versión LTS de [nodejs.org](https://nodejs.org)). Claude
   Code no lo trae incluido. Si no lo tenés, el arranque te avisa y te dice cómo.
-- **Una clave de Gemini**, que es gratis y se saca en
-  [Google AI Studio](https://aistudio.google.com/apikey).
+- **Una clave de Gemini**, que se saca en
+  [Google AI Studio](https://aistudio.google.com/apikey). Para editar grabaciones alcanza con la
+  gratuita; para la voz de IA de los videos animados la cuenta tiene que poder usar el modelo de
+  voz (ver "Videos animados con voz de IA").
 - **Unos 1,5 GB libres.** Todo queda dentro de la carpeta del proyecto.
 - **En Mac o Linux**, además: `git` y las herramientas para compilar (en Mac,
   `xcode-select --install`). Whisper se compila en tu máquina.
@@ -59,6 +65,29 @@ para confirmar que todo funciona.
 - **Corregir:** decile qué no te gustó con tus palabras. Cada video sale en una versión
   nueva y las anteriores quedan guardadas. Si la corrección es para siempre, queda escrita en
   `memory/` y el próximo video ya sale bien.
+
+## Videos animados con voz de IA
+
+Además de editar lo que grabás, el proyecto hace videos que no tienen cámara: todo lo que se
+ve es código de Remotion (animación 2D y 3D) y la voz la genera Gemini.
+
+- **Cómo se pide:** "hacé un video animado sobre…" o `/video-animado`. Antes de generar nada te
+  pregunta lo que necesita: de qué trata, **qué acento y qué tono querés para la voz**, y tu marca.
+  Te pasa 2 o 3 muestras cortas de voz y elegís de oído. No trae una voz ni un acento fijos.
+- **Qué hay de más que instalar o configurar:**
+  1. Un `npm install` normal ya trae el 3D (three y react-three-fiber). No hace falta nada aparte.
+  2. La **clave de Gemini** en `.env` (la misma de antes). `npm run doctor-voz` revisa que la cuenta
+     pueda generar voz, sin generar nada ni gastar.
+  3. **Whisper** (`npm run whisper`, unos 490 MB, una vez) para saber en qué segundo dice cada
+     palabra. Es lo que hace que la animación caiga justo en la palabra.
+  4. **Una placa de video ayuda**, no es obligatoria: el 3D y el render tardan bastante más sin ella.
+- **Qué cuesta:** la voz son centavos o menos por video (unos 25 tokens de audio por segundo). El
+  resto corre en tu máquina.
+- **Cómo queda:** vertical 1080×1920 a 60 fps. Cada video se mide solo antes de entregarlo: que no
+  haya tramos quietos, que pase algo desde el primer medio segundo, que el fondo esté vivo y que
+  el diseño tenga contraste y protagonista.
+- **Tu marca:** los colores y la tipografía salen de `mi-marca`. Si no la cargaste, usa colores
+  neutros y te lo avisa.
 
 ## Cómo le enseñás tu estilo
 

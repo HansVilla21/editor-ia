@@ -22,6 +22,7 @@ const NOMBRES = {
   ffmpeg: "las herramientas del editor",
   whisper: "Whisper",
   "clave-gemini": "la clave de Gemini",
+  "tres-d": "las piezas del 3D",
 };
 
 const enLista = (nombres) =>

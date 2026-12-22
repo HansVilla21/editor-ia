@@ -65,7 +65,7 @@ usted, se le habla como ella.
 
 ## Qué correr sin preguntar
 
-`npm run doctor`, `npm test`, `npm run render`, `npm run studio`, `npx tsc --noEmit`, y
+`npm run doctor`, `npm run doctor-voz`, `npm test`, `npm run render`, `npm run studio`, `npx tsc --noEmit`, y
 lecturas de git.
 
 ffmpeg y ffprobe vienen en `node_modules` y **no están en el PATH**: nunca escribas un
@@ -78,7 +78,7 @@ directo (el análisis de referencias lo usa), se toma de ahí:
 
 Instalar dependencias nuevas · bajar Whisper la primera vez (`npm run whisper`, unos
 490 MB) · borrar o sobrescribir videos del usuario · publicar cualquier cosa · usar
-servicios pagos.
+servicios pagos (la voz de IA cuesta centavos por video: se le dice a la persona antes de generarla; las muestras de voz también cuentan).
 
 ## Reglas que no se negocian
 
@@ -96,6 +96,16 @@ render`, que pasa por ahí). Nunca `npx remotion render` ni `npx remotion still`
 `public/` en la carpeta temporal del sistema, y así se llena el disco. El bundle vive en `build/<slug>/`, se rehace solo
 si algo cambió y se borra solo a los 7 días sin uso. Nunca se borran todas las carpetas `remotion-*` de la carpeta
 temporal. Detalle en la skill `editar-video`, sección 9.
+
+**El 3D se renderiza con `--gl=angle`.** `scripts/render.mjs` lo agrega solo cuando la entrada usa
+`@remotion/three`. Sin eso el 3D sale vacío y no falla. `@remotion/three` va siempre en la misma versión exacta que
+`remotion`.
+
+**En los videos animados no hay manos ni dedos dibujados en código** y los objetos de cada video se crean para ese video
+(`src/kit/` es una base de movimiento, cámara y luces, no un catálogo). Detalle en la skill `editar-reel-animado`.
+
+**La voz y el acento los elige la persona.** Nunca se fija una voz ni un acento: se arma el perfil con lo que dice, se
+generan 2 o 3 muestras cortas y elige de oído. La clave de Gemini sigue las mismas reglas de arriba.
 
 **Archivos de más de 300 líneas se parten.**
 

@@ -37,7 +37,7 @@ Si falta la clave:
 - **Nunca** imprimas la clave en pantalla ni la escribas en ningún archivo que no sea `.env`.
 - Cuando diga que la pegó, corré `npm run doctor` de nuevo: la clave tiene que aparecer como OK.
 
-Contale para qué se usa: transcribir lo que dice, elegir las mejores tomas, escuchar la música candidata y ubicar la cara para encuadrar.
+Contale para qué se usa: transcribir lo que dice, elegir las mejores tomas, escuchar la música candidata y ubicar la cara para encuadrar. Y, si más adelante quiere **videos animados con voz de IA**, la misma clave genera la voz: eso cuesta centavos por video y la cuenta de Google tiene que poder usar el modelo de voz. No hace falta revisarlo ahora: cuando pida su primer video animado, corré `npm run doctor-voz` (no gasta nada) y, si falla, contale qué dice.
 
 Si no puede sacarla ahora ("no sé", "después"), seguí con el arranque: el render de prueba y las preferencias no la necesitan. Avisale que para el primer video sí hace falta, porque sin ella no se eligen tomas ni se ubica la cara, y que el aviso al abrir se lo va a recordar. Si prefiere, la sacás juntos: le decís paso a paso qué tocar en la página.
 
